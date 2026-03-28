@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Persons - TC Fest Face Search POC{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>All Persons</h2>
+    
+    <div class="filters">
+        <h3>Filters</h3>
+        <form method="GET" action="/">
+            <div class="filter-group">
+                <label>Glasses:</label>
+                <select name="glasses">
+                    <option value="" {% if not glasses %}selected{% endif %}>All</option>
+                    <option value="yes" {% if glasses == 'yes' %}selected{% endif %}>Yes</option>
+                    <option value="no" {% if glasses == 'no' %}selected{% endif %}>No</option>
+                    <option value="unknown" {% if glasses == 'unknown' %}selected{% endif %}>Unknown</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Beard:</label>
+                <select name="beard">
+                    <option value="" {% if not beard %}selected{% endif %}>All</option>
+                    <option value="yes" {% if beard == 'yes' %}selected{% endif %}>Yes</option>
+                    <option value="no" {% if beard == 'no' %}selected{% endif %}>No</option>
+                    <option value="unknown" {% if beard == 'unknown' %}selected{% endif %}>Unknown</option>
+                </select>
+            </div>
+            <button type="submit">Apply Filters</button>
+            <a href="/" class="button">Reset</a>
+        </form>
+    </div>
+
+    <div class="person-grid">
+        {% for person in persons %}
+        <div class="person-card">
+            <a href="/persons/{{ person.person_code }}">
+                <img src="/{{ person.preview_path }}" alt="{{ person.person_code }}" class="person-preview">
+                <h3>{{ person.person_code }}</h3>
+                <div class="person-info">
+                    <p>Photos: {{ person.image_count }}</p>
+                    <p>Glasses (est): {{ person.glasses_estimate or 'unknown' }}</p>
+                    <p>Beard (est): {{ person.beard_estimate or 'unknown' }}</p>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        <p>Total: {{ persons|length }} persons</p>
+        <a href="/reports/person-list?{% if glasses %}glasses={{ glasses }}&{% endif %}{% if beard %}beard={{ beard }}{% endif %}" class="button">Generate PDF Report</a>
+    </div>
+</div>
+{% endblock %}

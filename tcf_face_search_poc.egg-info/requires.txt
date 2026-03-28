@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+sqlalchemy
+pydantic-settings
+numpy
+pillow
+onnxruntime
+insightface
+reportlab
+aiofiles
+click

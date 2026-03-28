@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: tcf-face-search-poc
+Version: 0.1.0
+Summary: POC service for searching people by photo report TC Fest
+Requires-Python: >=3.10
+Requires-Dist: fastapi
+Requires-Dist: uvicorn[standard]
+Requires-Dist: jinja2
+Requires-Dist: python-multipart
+Requires-Dist: sqlalchemy
+Requires-Dist: pydantic-settings
+Requires-Dist: numpy
+Requires-Dist: pillow
+Requires-Dist: onnxruntime
+Requires-Dist: insightface
+Requires-Dist: reportlab
+Requires-Dist: aiofiles
+Requires-Dist: click

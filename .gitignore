@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local databases, logs, and runtime files
+data/*.db
+*.log
+
+# Project artifacts and local datasets
+artifacts/
+uploads/
+tcf/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Local tooling
+.opencode/
+.ralphex/
+node_modules/
+
+*.jpg
+*.jpeg
+*.tiff
+*.zip
+*.npy
+artifacts/crops/**
+artifacts/persons/**
+artifacts/previews/**

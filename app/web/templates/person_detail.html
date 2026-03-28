@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ person.person_code }} - TC Fest Face Search POC{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="person-header">
+        <a href="/">← Back to all persons</a>
+        <h1>{{ person.person_code }}</h1>
+    </div>
+
+    <div class="person-summary">
+        <div class="preview-section">
+            <img src="/{{ person.preview_path }}" alt="{{ person.person_code }}" class="large-preview">
+        </div>
+        <div class="attributes-section">
+            <h2>Estimated Attributes</h2>
+            <div class="attribute-grid">
+                <div class="attribute">
+                    <label>Glasses:</label>
+                    <span>{{ person.glasses_estimate or 'unknown' }}</span>
+                </div>
+                <div class="attribute">
+                    <label>Beard:</label>
+                    <span>{{ person.beard_estimate or 'unknown' }}</span>
+                </div>
+            </div>
+            <div class="counts">
+                <p><strong>{{ person.face_count }}</strong> faces detected</p>
+                <p><strong>{{ person.image_count }}</strong> photos</p>
+            </div>
+            <div class="actions">
+                <a href="/downloads/person/{{ person.person_code }}" class="button">Download All Photos</a>
+                <a href="/reports/person/{{ person.person_code }}" class="button">Generate PDF Report</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery-section">
+        <h2>Photo Gallery</h2>
+        <div class="gallery-grid">
+            {% for image in person.person_images %}
+            <div class="gallery-item">
+                <img src="/{{ image.source_image.file_path }}" alt="Photo {{ image.id }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

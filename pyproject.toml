@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcf-face-search-poc"
+version = "0.1.0"
+description = "POC service for searching people by photo report TC Fest"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "jinja2",
+    "python-multipart",
+    "sqlalchemy",
+    "pydantic-settings",
+    "numpy",
+    "pillow",
+    "onnxruntime",
+    "insightface",
+    "reportlab",
+    "aiofiles",
+    "click",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
